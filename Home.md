@@ -9,4 +9,5 @@ Tumor core (contrast-enhancing), enhancing tissue (ET), necrosis (NETC), FLAIR h
 Tumor, lymph nodes, airways, heart, pulmonary veins, pulmonary trunk, aorta (ascending, descending, arch), vena cava, azygos vein, subclavian arteries, brachiocephalic veins, esophagus, spine, and lungs.
 
 # Advanced sections
+[Troubleshooting](https://github.com/raidionics/Raidionics-Slicer/wiki/Troubleshooting)
 [Frequently Asked Questions (FAQ)](https://github.com/raidionics/Raidionics-Slicer/wiki/Frequently-Asked-Questions-(FAQ))
