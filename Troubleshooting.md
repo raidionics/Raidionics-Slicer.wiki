@@ -13,6 +13,11 @@ First, make sure your local Docker installation is correct by clicking on the __
 <img width="50%" alt="test-docker-installation" src="https://github.com/user-attachments/assets/6029c64c-be8a-497b-9c28-d9370064dfdd" />
 </p>
 
+In addition, you should ensure Docker has the right permissions: either you do not need to be admin on your machine, or you can "unlock" Docker. In a terminal, you can perform the following check: `docker image list`
+
+If Docker needs admin/sudo permissions, you will see a similar print (here from Ubuntu):  
+`permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied`
+
 ## 2. Docker image
 For the plugin to run properly, the appropriate Docker image must be manually downloaded locally on the computer (cf. [Installation steps](https://github.com/raidionics/Raidionics-Slicer#installation)), as all processing happens inside this Docker image. The current image is: [dbouget/raidionics-rads-v1.3.0-py39-cpu](https://hub.docker.com/r/dbouget/raidionics-rads/tags).
 When a segmentation or reporting process is started, a similar Docker call line should be visible at the top of the _Logging_ section (cf. image).
