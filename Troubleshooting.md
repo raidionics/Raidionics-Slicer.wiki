@@ -33,7 +33,7 @@ In case of issue from the Docker image itself, the following test can be perform
 
 * Extract the downloaded data and copy the folder name (i.e., </path/to/TestCase-Docker>).
 
-* In a terminal, please run:  
+* In a terminal, please run the following, after updating the </path/to/TestCase-Docker> to where you extracted the data (e.g., /home/dbouget/Desktop/TestCase-Docker):  
 `docker run -v </path/to/TestCase-Docker>:/workspace/resources -t -i --ipc=host --user $(id -u)  dbouget/raidionics-rads:v1.3-py39-cpu -c /workspace/resources/data/rads_config.ini -v debug`
 
 # Raidionics
