@@ -7,18 +7,35 @@ To identify and narrow down the root causes of a problem with the Raidionics-Sli
 
 # Docker
 ## 1. Docker setup
-First, make sure your local Docker installation is correct by clicking on the __Test!__ button inside the _Docker Settings_ section. You should get a popup window with the Docker status.
+Make sure your local Docker installation is correct by clicking on the __Test!__ button inside the _Docker Settings_ section. You should get a popup window with the Docker status.
 
 <p align="center">
 <img width="50%" alt="test-docker-installation" src="https://github.com/user-attachments/assets/6029c64c-be8a-497b-9c28-d9370064dfdd" />
 </p>
 
-In addition, you should ensure Docker has the right permissions: either you do not need to be admin on your machine, or you can "unlock" Docker. In a terminal, you can perform the following check: `docker image list`
+## 2. Docker permissions
+You should ensure Docker has the right permissions: either you do not need to be admin on your machine, or you can "unlock" Docker.
 
-If Docker needs admin/sudo permissions, you will see a similar print (here from Ubuntu):  
+### 2.1 Linux
+* In a terminal, you can perform the following check: `docker image list`
+
+* If Docker needs sudo permissions to run, you will see a similar print:  
 `permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Head "http://%2Fvar%2Frun%2Fdocker.sock/_ping": dial unix /var/run/docker.sock: connect: permission denied`
 
-## 2. Docker image
+* In a terminal, running the following should list the available Docker images: `sudo docker image list`
+
+* Solution:
+   * Ensure a docker group exists: `getent group docker`
+   * Add your user to the docker group: `sudo usermod -aG docker ${USER}`
+   * Completely log your user off the machine for the group permission to be properly in place.
+
+### 2.2 Windows
+To come.
+
+### 2.3 macOS
+To come.
+
+## 3. Docker image
 For the plugin to run properly, the appropriate Docker image must be manually downloaded locally on the computer (cf. [Installation steps](https://github.com/raidionics/Raidionics-Slicer#installation)), as all processing happens inside this Docker image. The current image is: [dbouget/raidionics-rads-v1.3.0-py39-cpu](https://hub.docker.com/r/dbouget/raidionics-rads/tags).
 When a segmentation or reporting process is started, a similar Docker call line should be visible at the top of the _Logging_ section (cf. image).
 
@@ -26,7 +43,7 @@ When a segmentation or reporting process is started, a similar Docker call line 
 <img width="50%" alt="docker-image-started" src="https://github.com/user-attachments/assets/f55c82c0-eba7-4e37-9daf-d62d644572d7" />
 </p>
 
-## 3. Docker image verification
+## 4. Docker image verification
 In case of issue from the Docker image itself, the following test can be performed locally.
 
 * Download the test resources [here](https://github.com/raidionics/Raidionics-models/releases/download/v1.3.0-rc/Samples-RaidionicsRADSLib-DockerTest.zip).
